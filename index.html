@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAZEM AI CORE — المساعد الذكي المتكامل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Marked.js & Highlight.js for Rich Markdown & Syntax Highlighting -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#1A6EFE',
+            'success': '#22C55E',
+            'warning': '#F59E0B',
+            'light-primary': '#0054CD',
+            'light-on-primary': '#FFFFFF',
+            'dark-primary': '#B2C5FF',
+            'dark-on-primary': '#002B73',
+            'dark-primary-container': '#5B8CFF',
+            'dark-on-primary-container': '#000720',
+            'dark-secondary': '#B2C5FF',
+            'dark-on-secondary': '#0E2D69',
+            'dark-secondary-container': '#2D4684',
+            'dark-on-secondary-container': '#9EB7FC',
+            'dark-tertiary': '#FFB598',
+            'dark-error': '#FFB4AB',
+            'dark-error-container': '#93000A',
+            'dark-background': '#10131B',
+            'dark-on-background': '#E1E2EE',
+            'dark-surface': '#10131B',
+            'dark-surface-dim': '#10131B',
+            'dark-surface-bright': '#363942',
+            'dark-surface-container-lowest': '#0B0E16',
+            'dark-surface-container-low': '#191B24',
+            'dark-surface-container': '#1D1F28',
+            'dark-surface-container-high': '#272A33',
+            'dark-surface-container-highest': '#32343E',
+            'dark-on-surface': '#E1E2EE',
+            'dark-surface-variant': '#424655',
+            'dark-on-surface-variant': '#C2C6D8',
+            'dark-outline': '#8C90A1',
+            'dark-outline-variant': '#424655',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '28px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['34px', { lineHeight: '42px', fontWeight: '700' }],
+            'display-lg-mobile': ['26px', { lineHeight: '34px', fontWeight: '700' }],
+            'headline-lg': ['22px', { lineHeight: '30px', fontWeight: '600' }],
+            'headline-md': ['19px', { lineHeight: '26px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+            'body-md': ['14.5px', { lineHeight: '23px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #10131B; }
+    ::-webkit-scrollbar-thumb { background: #272A33; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #424655; }
+
+    /* Realistic 3D Heart Mascot Animations & Scroll Physics */
+    @keyframes heartBreath {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      14% { transform: scale(1.06, 1.04) translateY(-2px); }
+      28% { transform: scale(1.01, 1.01) translateY(0px); }
+      42% { transform: scale(1.08, 1.05) translateY(-3px); }
+      70% { transform: scale(1) translateY(0px); }
+    }
+    @keyframes heartSpeakBeat {
+      0%, 100% { transform: scale(1, 1) translateY(0px); }
+      25% { transform: scale(1.09, 0.94) translateY(2px); }
+      50% { transform: scale(0.95, 1.08) translateY(-3px); }
+      75% { transform: scale(1.05, 0.97) translateY(1px); }
+    }
+    @keyframes pulseGlowHeart {
+      0%, 100% { box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35), 0 0 0 0 rgba(244, 63, 94, 0.5); }
+      50% { box-shadow: 0 10px 28px rgba(225, 29, 72, 0.55), 0 0 22px 5px rgba(244, 63, 94, 0.25); }
+    }
+    .heart-mascot-idle {
+      transform-origin: center center;
+      animation: heartBreath 2.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+    }
+    .heart-mascot-active {
+      transform-origin: center center;
+      animation: heartSpeakBeat 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+    }
+    .heart-glow-active {
+      animation: pulseGlowHeart 1.4s infinite;
+    }
+    .eyelid-blink {
+      animation: eyeBlink 4.8s infinite;
+      transform-origin: center top;
+    }
+    @keyframes eyeBlink {
+      0%, 94%, 100% { transform: scaleY(0); }
+      97% { transform: scaleY(1); }
+    }
+
+    /* Rich Markdown Styling */
+    .markdown-body { color: #E1E2EE; font-size: 14.5px; line-height: 1.75; word-break: break-word; }
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+      color: #FFFFFF; font-weight: 700; margin-top: 1.1em; margin-bottom: 0.45em; line-height: 1.4;
+    }
+    .markdown-body h1 { font-size: 1.25rem; border-bottom: 1px solid #424655; padding-bottom: 0.3em; }
+    .markdown-body h2 { font-size: 1.12rem; color: #B2C5FF; }
+    .markdown-body h3 { font-size: 1rem; color: #9EB7FC; }
+    .markdown-body p { margin-bottom: 0.75em; }
+    .markdown-body p:last-child { margin-bottom: 0; }
+    .markdown-body ul { list-style-type: disc; padding-right: 1.4rem; margin-bottom: 0.8em; }
+    .markdown-body ol { list-style-type: decimal; padding-right: 1.4rem; margin-bottom: 0.8em; }
+    .markdown-body li { margin-bottom: 0.35em; }
+    .markdown-body strong { color: #FFFFFF; font-weight: 700; }
+    .markdown-body em { color: #B2C5FF; }
+    .markdown-body blockquote {
+      border-right: 3px solid #1A6EFE;
+      background: #191B24;
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      margin: 0.75em 0;
+      color: #C2C6D8;
+    }
+    .markdown-body a { color: #5B8CFF; text-decoration: underline; }
+    .markdown-body table {
+      width: 100%; border-collapse: collapse; margin: 0.85em 0; font-size: 13px;
+      background: #191B24; border-radius: 10px; overflow: hidden;
+    }
+    .markdown-body th, .markdown-body td {
+      border: 1px solid #424655; padding: 8px 10px; text-align: right;
+    }
+    .markdown-body th { background: #272A33; color: #B2C5FF; font-weight: 600; }
+    .markdown-body :not(pre) > code {
+      background: #272A33; color: #FFB598; padding: 2px 6px; border-radius: 6px;
+      font-family: "Source Code Pro", monospace; font-size: 12.5px; direction: ltr; display: inline-block;
+    }
+
+    /* Code Block Container */
+    .code-wrapper {
+      direction: ltr;
+      text-align: left;
+      background: #0B0E16;
+      border: 1px solid #424655;
+      border-radius: 12px;
+      margin: 0.85em 0;
+      overflow: hidden;
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #191B24;
+      padding: 6px 12px;
+      border-bottom: 1px solid #424655;
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+    }
+    .code-wrapper pre {
+      margin: 0; padding: 12px; overflow-x: auto;
+      font-family: "Source Code Pro", monospace; font-size: 12.5px; line-height: 1.55;
+    }
+    .code-wrapper pre code { background: transparent !important; padding: 0 !important; }
+
+    /* Typing Dots Animation */
+    .typing-dot {
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Simulated Gmail Notification Slide-in */
+    @keyframes gmailSlideDown {
+      0% { transform: translateY(-110%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .gmail-banner-enter {
+      animation: gmailSlideDown 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart-mascot-idle, .heart-mascot-active, .typing-dot, .eyelid-blink, .gmail-banner-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-accent selection:text-light-on-primary">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-notification" class="fixed top-16 inset-x-0 z-[95] flex justify-center pointer-events-none px-4 transition-all duration-300 opacity-0 -translate-y-3">
+    <div id="toast-text" class="px-4 py-2 rounded-full bg-dark-surface-container-highest border border-dark-primary text-dark-on-surface font-label text-label-sm shadow-lg flex items-center gap-2">
+      <span class="material-symbols-outlined text-[16px] text-dark-primary">info</span>
+      <span>تم الحفظ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- Live Gmail Inbox Arrival Banner (Shows real OTP & Login Alert preview when sent) -->
+  <div id="gmail-inbox-banner" class="hidden fixed top-3 inset-x-0 z-[100] flex justify-center px-3 pointer-events-none">
+    <div class="pointer-events-auto w-full max-w-md bg-[#191B24]/95 backdrop-blur-xl border border-[#EA4335]/60 rounded-xl p-3.5 shadow-2xl shadow-black/70 gmail-banner-enter flex flex-col gap-2">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <!-- Official-style Gmail Envelope Badge -->
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white text-[#EA4335] shrink-0 shadow">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none">
+              <path d="M2 6L12 13L22 6" stroke="#EA4335" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="2" y="4" width="20" height="16" rx="2.5" stroke="#4285F4" stroke-width="1.8"/>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span class="font-title text-label-lg text-white font-bold">تم الإرسال إلى Gmail العميل</span>
+              <span id="gmail-banner-mode-tag" class="px-2 py-0.5 rounded-full bg-success/20 text-success text-[10px] font-semibold">تم الإرسال</span>
+            </div>
+            <span id="gmail-banner-recipient" class="font-mono text-[11px] text-dark-primary font-semibold" dir="ltr">client@gmail.com</span>
+          </div>
+        </div>
+        <button id="close-gmail-banner-btn" type="button" aria-label="إغلاق إشعار البريد" class="text-dark-on-surface-variant hover:text-white p-1">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <p id="gmail-banner-body" class="font-body text-xs text-dark-on-surface leading-relaxed bg-dark-surface-container-lowest/80 p-2.5 rounded-lg border border-dark-outline-variant/60">
+        رسالة تأكيد دخول <strong>HAZEM AI CORE</strong> مُرسلة مباشرة إلى بريد العميل: <strong class="text-accent font-mono text-sm">------</strong>
+      </p>
+
+      <div class="flex items-center justify-between gap-2 pt-0.5">
+        <button id="gmail-autofill-otp-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent hover:bg-dark-primary-container text-white font-label text-xs font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[15px]">password</span>
+          <span>لصق الرمز تلقائياً</span>
+        </button>
+        <a href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-dark-surface-container hover:bg-dark-surface-container-high text-dark-primary font-label text-xs transition-colors">
+          <span>فتح بريد Gmail الخاص بك</span>
+          <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- FULL-SCREEN AUTHENTICATION & GMAIL VERIFICATION PORTAL                  -->
+  <!-- ======================================================================= -->
+  <section id="auth-portal" aria-label="بوابة تسجيل الدخول والتحقق عبر Gmail" class="fixed inset-0 z-[80] bg-dark-background overflow-y-auto flex flex-col items-center justify-center p-4">
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-24 right-1/4 w-80 h-80 rounded-full bg-accent/15 blur-3xl"></div>
+      <div class="absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-dark-primary/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-md bg-dark-surface-container-low border border-dark-outline-variant rounded-xl p-6 sm:p-7 shadow-2xl flex flex-col gap-5 my-auto">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center gap-2.5">
+        <div class="relative w-20 h-14 rounded-lg bg-dark-surface-container-lowest border border-dark-primary/60 flex items-center justify-center px-2 shadow-lg shadow-accent/15">
+          <svg viewBox="0 0 36 24" class="w-14 h-9" fill="none" aria-hidden="true">
+            <path d="M4 5V19M12.5 5V19M4 12H12.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <text x="16" y="16.5" fill="#1A6EFE" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5" font-weight="700" direction="ltr">2A</text>
+          </svg>
+          <span class="absolute -bottom-2 px-2 py-0.5 rounded-full bg-accent text-[9px] font-bold text-white tracking-wider">SECURE ID</span>
+        </div>
+        <h1 class="font-display text-headline-lg text-white mt-1">بوابة HAZEM AI CORE</h1>
+        <p class="font-body text-body-md text-dark-on-surface-variant">سجّل دخولك أو أنشئ حساباً جديداً مع تأكيد البريد الإلكتروني عبر Firebase</p>
+      </div>
+
+      <!-- STEP 1: LOGIN & SIGNUP TABS -->
+      <div id="auth-step-credentials" class="flex flex-col gap-4">
+        <!-- Mode Switcher Tabs -->
+        <div class="grid grid-cols-2 p-1 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <button id="tab-login-btn" type="button" class="py-2 rounded-full bg-accent text-white font-label text-label-lg font-semibold transition-all">
+            تسجيل الدخول
+          </button>
+          <button id="tab-signup-btn" type="button" class="py-2 rounded-full text-dark-on-surface-variant hover:text-white font-label text-label-lg transition-all">
+            إنشاء حساب جديد
+          </button>
+        </div>
+
+        <!-- Quick Google OAuth Simulation Button -->
+        <button id="google-quick-login-btn" type="button" class="w-full py-2.5 px-4 rounded-full bg-white hover:bg-slate-100 text-slate-900 font-label text-label-lg font-semibold flex items-center justify-center gap-2.5 shadow transition-all active:scale-[0.99]">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>المتابعة السريعة عبر حساب Google</span>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <div class="h-px flex-1 bg-dark-outline-variant"></div>
+          <span class="font-label text-label-sm text-dark-outline">أو بالبريد الإلكتروني Gmail</span>
+          <div class="h-px flex-1 bg-dark-outline-variant"></div>
+        </div>
+
+        <!-- Credentials Form -->
+        <form id="auth-credentials-form" class="flex flex-col gap-3.5">
+          <!-- Full Name (Shown in Signup Mode) -->
+          <div id="auth-name-field" class="hidden flex flex-col gap-1">
+            <label for="auth-name-input" class="font-label text-label-sm text-dark-on-surface-variant">الاسم الكامل</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[19px] text-dark-outline absolute right-3.5 top-2.5">person</span>
+              <input id="auth-name-input" type="text" placeholder="مثال: حازم أحمد" class="w-full pr-10 pl-3 py-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline font-body text-body-md focus:outline-none focus:border-dark-primary">
+            </div>
+          </div>
+
+          <!-- Gmail Address -->
+          <div class="flex flex-col gap-1">
+            <label for="auth-email-input" class="font-label text-label-sm text-dark-on-surface-variant">بريد العميل الإلكتروني (Gmail)</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[19px] text-dark-outline absolute right-3.5 top-2.5">mail</span>
+              <input id="auth-email-input" type="email" dir="ltr" required placeholder="client.name@gmail.com" class="w-full pr-10 pl-3 py-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline font-mono text-mono-md focus:outline-none focus:border-dark-primary text-left">
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="flex flex-col gap-1">
+            <label for="auth-password-input" class="font-label text-label-sm text-dark-on-surface-variant">كلمة المرور</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[19px] text-dark-outline absolute right-3.5 top-2.5">lock</span>
+              <input id="auth-password-input" type="password" dir="ltr" required minlength="6" placeholder="••••••••" class="w-full pr-10 pl-10 py-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline font-mono text-mono-md focus:outline-none focus:border-dark-primary text-left">
+              <button id="toggle-auth-pass-btn" type="button" aria-label="إظهار أو إخفاء كلمة المرور" class="absolute left-3 top-2.5 text-dark-outline hover:text-white">
+                <span class="material-symbols-outlined text-[19px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Gmail Alert Checkbox -->
+          <label class="flex items-center gap-2.5 p-2.5 rounded-md bg-dark-surface-container/80 border border-dark-outline-variant/60 cursor-pointer">
+            <input id="auth-send-gmail-alert" type="checkbox" checked class="rounded text-accent bg-dark-surface-container-lowest border-dark-outline focus:ring-accent">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-dark-on-surface">إرسال رابط تأكيد الحساب إلى البريد الإلكتروني</span>
+              <span class="font-label text-[11px] text-dark-on-surface-variant">يرسل Firebase رابط تحقق حقيقياً إلى البريد الذي أدخلته</span>
+            </div>
+          </label>
+
+          <!-- Error Banner -->
+          <div id="auth-error-box" class="hidden p-2.5 rounded-md bg-dark-error-container/40 border border-dark-error/50 text-dark-error font-label text-label-sm flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] shrink-0">error</span>
+            <span id="auth-error-text">يرجى إدخال بريد إلكتروني صحيح.</span>
+          </div>
+
+          <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-full bg-accent hover:bg-dark-primary-container text-white font-label text-label-lg font-semibold shadow-lg shadow-accent/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+            <span id="auth-submit-label">متابعة بالبريد الإلكتروني</span>
+            <span class="material-symbols-outlined text-[19px]">send</span>
+          </button>
+        </form>
+        <!-- Advanced EmailJS SMTP / Webhook Config Collapsible -->
+        <details class="rounded-md bg-dark-surface-container/60 border border-dark-outline-variant/60 p-2.5">
+          <summary class="cursor-pointer font-label text-label-sm text-dark-primary flex items-center justify-between select-none">
+            <span class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">settings_suggest</span>
+              <span>إعدادات إرسال Gmail للعملاء (EmailJS / Webhook)</span>
+            </span>
+            <span class="text-[11px] text-dark-on-surface-variant">اختياري</span>
+          </summary>
+          <div class="mt-3 pt-2.5 border-t border-dark-outline-variant/50 flex flex-col gap-2.5">
+            <p class="font-body text-xs text-dark-on-surface-variant leading-relaxed">
+              لإرسال رسالة التأكيد فعلياً إلى <strong>بريد العميل المُدخل</strong> عبر EmailJS (استخدم المتغير <code dir="ltr" class="text-dark-primary">{{to_email}}</code> في قالبك) أو عبر رابط Webhook:
+            </p>
+            <input id="emailjs-service-id" type="text" dir="ltr" placeholder="EmailJS Service ID (مثال: service_xxxxxxx)" class="w-full px-3 py-1.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-xs font-mono text-white">
+            <input id="emailjs-template-id" type="text" dir="ltr" placeholder="EmailJS Template ID (مثال: template_xxxxxxx)" class="w-full px-3 py-1.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-xs font-mono text-white">
+            <input id="emailjs-public-key" type="text" dir="ltr" placeholder="EmailJS Public Key (مثال: user_xxxxxxxxxxxx)" class="w-full px-3 py-1.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-xs font-mono text-white">
+            <input id="emailjs-webhook-url" type="url" dir="ltr" placeholder="أو رابط Webhook مخصص (https://...)" class="w-full px-3 py-1.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-xs font-mono text-white">
+            <button id="save-emailjs-btn" type="button" class="self-start px-3.5 py-1.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-primary text-xs font-semibold">
+              حفظ إعدادات الإرسال للعملاء
+            </button>
+          </div>
+        </details>
+
+        <!-- Guest Bypass Option -->
+        <div class="pt-1 border-t border-dark-outline-variant/40 flex items-center justify-between">
+          <button id="guest-login-btn" type="button" class="w-full py-2 text-center font-label text-label-sm text-dark-on-surface-variant hover:text-white transition-colors">
+            تخطي مؤقت والدخول كضيف (بدون حفظ سحابي) ←
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: GMAIL 6-DIGIT OTP VERIFICATION SCREEN -->
+      <div id="auth-step-otp" class="hidden flex flex-col gap-4">
+        <div class="p-3.5 rounded-lg bg-accent/10 border border-accent/40 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[24px] text-accent shrink-0 mt-0.5">mark_email_unread</span>
+          <div class="flex flex-col gap-1">
+            <span class="font-title text-label-lg text-white">تم إرسال رسالة التأكيد إلى بريد العميل</span>
+            <p class="font-body text-xs text-dark-on-surface-variant leading-relaxed">
+              تم إرسال رمز التحقق المكون من 6 أرقام مباشرة إلى بريد العميل:
+              <strong id="otp-target-email" dir="ltr" class="text-dark-primary font-mono text-sm block mt-0.5">client@gmail.com</strong>
+            </p>
+            <a href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-accent hover:underline font-semibold mt-1">
+              <span>افتح بريد Gmail الخاص بك للاطلاع على الرسالة</span>
+              <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 6-Digit OTP Input Boxes -->
+        <form id="otp-verify-form" class="flex flex-col gap-4">
+          <div dir="ltr" class="grid grid-cols-6 gap-2">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input w-full h-12 text-center font-mono text-lg font-bold rounded-md bg-dark-surface-container border border-dark-outline-variant text-white focus:border-accent focus:ring-1 focus:ring-accent">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input w-full h-12 text-center font-mono text-lg font-bold rounded-md bg-dark-surface-container border border-dark-outline-variant text-white focus:border-accent focus:ring-1 focus:ring-accent">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input w-full h-12 text-center font-mono text-lg font-bold rounded-md bg-dark-surface-container border border-dark-outline-variant text-white focus:border-accent focus:ring-1 focus:ring-accent">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input w-full h-12 text-center font-mono text-lg font-bold rounded-md bg-dark-surface-container border border-dark-outline-variant text-white focus:border-accent focus:ring-1 focus:ring-accent">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input w-full h-12 text-center font-mono text-lg font-bold rounded-md bg-dark-surface-container border border-dark-outline-variant text-white focus:border-accent focus:ring-1 focus:ring-accent">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input w-full h-12 text-center font-mono text-lg font-bold rounded-md bg-dark-surface-container border border-dark-outline-variant text-white focus:border-accent focus:ring-1 focus:ring-accent">
+          </div>
+
+          <div id="otp-error-box" class="hidden p-2 rounded-md bg-dark-error-container/40 border border-dark-error/50 text-dark-error font-label text-xs text-center">
+            الرمز غير صحيح، يرجى مراجعة الرسالة المرسلة على Gmail والمحاولة مرة أخرى.
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-full bg-success hover:bg-emerald-500 text-slate-950 font-label text-label-lg font-bold shadow-lg shadow-success/20 flex items-center justify-center gap-2 transition-all">
+            <span class="material-symbols-outlined text-[20px]">verified_user</span>
+            <span>تأكيد الرمز والدخول للتطبيق</span>
+          </button>
+        </form>
+
+        <div class="flex items-center justify-between text-xs font-label pt-1">
+          <button id="resend-otp-btn" type="button" class="text-dark-primary hover:underline flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">refresh</span>
+            <span id="resend-otp-label">إعادة إرسال الرمز إلى Gmail</span>
+          </button>
+          <button id="back-to-login-btn" type="button" class="text-dark-on-surface-variant hover:text-white">
+            تغيير البريد الإلكتروني
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN APP SHELL (Responsive Mobile-First with Desktop Elegance)          -->
+  <!-- ======================================================================= -->
+  <div id="main-app-shell" class="min-h-screen w-full max-w-2xl mx-auto bg-dark-surface md:border-x md:border-dark-outline-variant/60 flex flex-col relative shadow-2xl">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-30 bg-dark-surface/95 backdrop-blur-md border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <!-- Drawer Menu Button -->
+      <button id="open-drawer-btn" type="button" aria-label="فتح سجل المحادثات والحساب" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors">
+        <span class="material-symbols-outlined text-[20px]">menu</span>
+        <span id="history-badge" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-accent"></span>
+      </button>
+
+      <!-- Brand & Model Selector Pill -->
+      <button id="model-selector-btn" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant hover:bg-dark-surface-container-high hover:border-dark-primary/60 transition-all">
+        <!-- H 2A SVG Mark -->
+        <span class="inline-flex items-center justify-center w-8 h-6 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant">
+          <svg viewBox="0 0 36 24" class="w-full h-full px-1" fill="none" aria-hidden="true">
+            <path d="M4 5V19M12.5 5V19M4 12H12.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <text x="16" y="16.5" fill="#1A6EFE" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5" font-weight="700" direction="ltr">2A</text>
+          </svg>
+        </span>
+        <div class="flex flex-col items-start">
+          <span id="active-model-name" class="font-label text-label-lg text-dark-on-surface leading-tight">HAZEM AI CORE</span>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant">expand_more</span>
+      </button>
+
+      <!-- Account Status / New Chat Actions -->
+      <div class="flex items-center gap-1.5">
+        <button id="header-account-btn" type="button" title="حسابك وتنبيهات Gmail" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container border border-dark-primary/40 text-dark-primary hover:bg-dark-surface-container-high transition-colors font-bold text-sm">
+          <span id="header-user-avatar">ح</span>
+        </button>
+        <button id="new-chat-btn" type="button" aria-label="محادثة جديدة" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]">edit_square</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Domain Mode Filter Strip -->
+    <nav aria-label="تخصصات المساعد" class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center gap-gutter-sm overflow-x-auto no-scrollbar border-b border-dark-outline-variant/30">
+      <button data-mode="all" aria-pressed="true" type="button" class="mode-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-primary font-label text-label-sm transition-colors">
+        <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+        <span>الكل (متعدد المهام)</span>
+      </button>
+
+      <button data-mode="coding" aria-pressed="false" type="button" class="mode-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high transition-colors">
+        <span class="material-symbols-outlined text-[16px] text-dark-primary">code</span>
+        <span>برمجة وهندسة</span>
+      </button>
+
+      <button data-mode="writing" aria-pressed="false" type="button" class="mode-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high transition-colors">
+        <span class="material-symbols-outlined text-[16px] text-dark-primary">edit_note</span>
+        <span>كتابة إبداعية</span>
+      </button>
+
+      <button data-mode="research" aria-pressed="false" type="button" class="mode-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high transition-colors">
+        <span class="material-symbols-outlined text-[16px] text-dark-primary">travel_explore</span>
+        <span>بحث وتحليل معمق</span>
+      </button>
+    </nav>
+
+    <!-- Main Conversation & Welcome Area -->
+    <main id="chat-main" class="flex-1 px-page-margin pt-gutter-md pb-48 flex flex-col gap-gutter-lg">
+
+      <!-- Welcome Empty State -->
+      <section id="welcome-view" class="flex-1 flex flex-col justify-center gap-gutter-xl py-gutter-lg">
+        <div class="flex flex-col items-center text-center gap-gutter-md">
+          <div class="relative w-20 h-16 rounded-lg bg-dark-surface-container-lowest border border-dark-primary/50 flex items-center justify-center px-gutter-sm shadow-lg shadow-accent/10">
+            <svg viewBox="0 0 36 24" class="w-14 h-9" fill="none" aria-hidden="true">
+              <path d="M4 5V19M12.5 5V19M4 12H12.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <text x="16" y="16.5" fill="#1A6EFE" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5" font-weight="700" direction="ltr">2A</text>
+            </svg>
+            <span class="absolute -bottom-2 px-2 py-0.5 rounded-full bg-accent text-[10px] font-bold text-white tracking-wide">AI CORE</span>
+          </div>
+          <h1 id="welcome-user-title" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">أهلاً بك في مساعد HAZEM AI CORE</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant text-pretty max-w-lg">محرك ذكاء اصطناعي متكامل للبرمجة الاحترافية، تحليل الصور والملفات، البحث الفوري في الإنترنت، والتفكير المنطقي العميق.</p>
+        </div>
+
+        <!-- Starter Prompt Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <button type="button" data-prompt="صمم لي صفحة ويب تفاعلية حديثة (HTML + Tailwind + JS) لآلة حاسبة علمية متطورة مع وضع ليلي" class="starter-card text-right w-full p-gutter-lg rounded-md bg-dark-surface-container border border-dark-outline-variant hover:bg-dark-surface-container-high hover:border-dark-primary/60 transition-all flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[22px] text-dark-primary mt-0.5 shrink-0">terminal</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-dark-on-surface">بناء تطبيقات ومعاينة حية</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant">صمم صفحة ويب تفاعلية متكاملة وجربها مباشرة داخل التطبيق</p>
+            </div>
+          </button>
+
+          <button type="button" data-prompt="ابحث في أحدث تطورات الذكاء الاصطناعي لعام 2026 ولخص أهم 5 إنجازات تقنية مع ذكر المصادر" class="starter-card text-right w-full p-gutter-lg rounded-md bg-dark-surface-container border border-dark-outline-variant hover:bg-dark-surface-container-high hover:border-dark-primary/60 transition-all flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[22px] text-dark-primary mt-0.5 shrink-0">travel_explore</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-dark-on-surface">بحث مباشر في الويب</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant">استكشف أحدث الأخبار والمعلومات الموثقة من الإنترنت</p>
+            </div>
+          </button>
+
+          <button type="button" data-prompt="اكتب خطة تسويقية متكاملة لإطلاق تطبيق ذكاء اصطناعي عربي مع جدول زمني ومؤشرات أداء KPIs" class="starter-card text-right w-full p-gutter-lg rounded-md bg-dark-surface-container border border-dark-outline-variant hover:bg-dark-surface-container-high hover:border-dark-primary/60 transition-all flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[22px] text-dark-primary mt-0.5 shrink-0">article</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-dark-on-surface">تخطيط وصياغة احترافية</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant">إعداد خطط عمل، مقالات، ورسائل احترافية منظمة</p>
+            </div>
+          </button>
+
+          <button type="button" data-prompt="حلل هذه المعضلة المنطقية خطوة بخطوة: كيف يمكن لشركة ناشئة بميزانية محدودة مضاعفة نموها خلال 90 يوماً؟" class="starter-card text-right w-full p-gutter-lg rounded-md bg-dark-surface-container border border-dark-outline-variant hover:bg-dark-surface-container-high hover:border-dark-primary/60 transition-all flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[22px] text-dark-primary mt-0.5 shrink-0">psychology</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-dark-on-surface">تفكير استراتيجي عميق</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant">تحليل منطقي متسلسل لحل المشكلات المعقدة</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Conversation Thread -->
+      <section id="messages-list" aria-label="سجل المحادثة" class="hidden flex flex-col gap-gutter-xl"></section>
+    </main>
+
+    <!-- Floating Scroll-Following Realistic 3D Heart Companion -->
+    <div id="mascot-scroll-follower" class="fixed bottom-32 inset-x-0 z-40 max-w-2xl mx-auto px-page-margin pointer-events-none flex justify-end will-change-transform">
+      <div class="pointer-events-auto flex items-center gap-1.5">
+        <!-- Voice Speed & Auto-Speak Controls -->
+        <div class="flex flex-col gap-1">
+          <button id="auto-speak-btn" type="button" title="تفعيل/إيقاف القراءة الصوتية التلقائية لردود الذكاء الاصطناعي" aria-pressed="true" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-500/20 backdrop-blur-md border border-rose-500/60 text-rose-300 hover:text-white hover:border-rose-400 transition-colors shadow-lg">
+            <span id="auto-speak-icon" class="material-symbols-outlined text-[17px]">volume_up</span>
+          </button>
+          <button id="voice-speed-btn" type="button" title="تغيير سرعة صوت القلب" class="inline-flex items-center justify-center w-8 h-7 rounded-full bg-dark-surface-container/95 backdrop-blur-md border border-dark-outline-variant text-[10px] font-mono font-bold text-rose-200 hover:border-rose-400 transition-colors shadow">
+            1.0x
+          </button>
+        </div>
+
+        <!-- Main Realistic 3D Heart Companion Button -->
+        <button id="droplet-buddy-btn" type="button" aria-label="اضغط على القلب التفاعلي لقراءة رد الذكاء الاصطناعي بصوت" class="group flex items-center gap-gutter-sm p-1.5 pl-gutter-md rounded-full bg-dark-surface-container/95 backdrop-blur-md border border-rose-500/70 hover:bg-dark-surface-container-high hover:border-rose-400 transition-all active:scale-95 shadow-xl shadow-rose-950/30">
+          <span id="droplet-jelly-wrap" class="heart-mascot-idle relative inline-flex items-center justify-center w-14 h-14 shrink-0">
+            <!-- Photorealistic 3D Volumetric Heart Character SVG -->
+            <svg viewBox="0 0 88 86" class="w-14 h-14 overflow-visible" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="heart3dMain" cx="34%" cy="28%" r="72%" fx="26%" fy="22%">
+                  <stop offset="0%" stop-color="#FF9EB5"></stop>
+                  <stop offset="18%" stop-color="#F43F5E"></stop>
+                  <stop offset="52%" stop-color="#BE123C"></stop>
+                  <stop offset="82%" stop-color="#881337"></stop>
+                  <stop offset="100%" stop-color="#4C0519"></stop>
+                </radialGradient>
+                <radialGradient id="heartLobeHighlight" cx="30%" cy="25%" r="55%">
+                  <stop offset="0%" stop-color="#FFE4E6" stop-opacity="0.72"></stop>
+                  <stop offset="45%" stop-color="#FDA4AF" stop-opacity="0.18"></stop>
+                  <stop offset="100%" stop-color="#E11D48" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="heartRimLight" cx="52%" cy="86%" r="50%">
+                  <stop offset="0%" stop-color="#FB7185" stop-opacity="0.85"></stop>
+                  <stop offset="60%" stop-color="#F43F5E" stop-opacity="0.2"></stop>
+                  <stop offset="100%" stop-color="#881337" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="heartFloorShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#000000" stop-opacity="0.65"></stop>
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="eyeSclera3d" cx="42%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#FFFFFF"></stop>
+                  <stop offset="78%" stop-color="#F1F5F9"></stop>
+                  <stop offset="100%" stop-color="#CBD5E1"></stop>
+                </radialGradient>
+                <radialGradient id="eyeIris3d" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#38BDF8"></stop>
+                  <stop offset="55%" stop-color="#1D4ED8"></stop>
+                  <stop offset="100%" stop-color="#0F172A"></stop>
+                </radialGradient>
+                <linearGradient id="mouthInterior" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3B0712"></stop>
+                  <stop offset="100%" stop-color="#881337"></stop>
+                </linearGradient>
+                <filter id="softDrop3d" x="-15%" y="-15%" width="130%" height="135%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#1F040C" flood-opacity="0.55"></feDropShadow>
+                </filter>
+              </defs>
+
+              <ellipse cx="44" cy="81" rx="20" ry="4.2" fill="url(#heartFloorShadow)"></ellipse>
+
+              <g filter="url(#softDrop3d)">
+                <path d="M44 74.5C44 74.5 10 54.5 10 31.5C10 19.2 19.5 10.5 30.8 10.5C37.4 10.5 41.8 13.8 44 17.6C46.2 13.8 50.6 10.5 57.2 10.5C68.5 10.5 78 19.2 78 31.5C78 54.5 44 74.5 44 74.5Z" fill="url(#heart3dMain)"></path>
+                <path d="M44 74.5C44 74.5 10 54.5 10 31.5C10 19.2 19.5 10.5 30.8 10.5C37.4 10.5 41.8 13.8 44 17.6C46.2 13.8 50.6 10.5 57.2 10.5C68.5 10.5 78 19.2 78 31.5C78 54.5 44 74.5 44 74.5Z" fill="url(#heartLobeHighlight)"></path>
+                <path d="M44 74.5C44 74.5 10 54.5 10 31.5C10 19.2 19.5 10.5 30.8 10.5C37.4 10.5 41.8 13.8 44 17.6C46.2 13.8 50.6 10.5 57.2 10.5C68.5 10.5 78 19.2 78 31.5C78 54.5 44 74.5 44 74.5Z" fill="url(#heartRimLight)"></path>
+              </g>
+
+              <ellipse cx="24.5" cy="22.5" rx="6.5" ry="3.4" transform="rotate(-32 24.5 22.5)" fill="#FFFFFF" opacity="0.62"></ellipse>
+              <circle cx="18.5" cy="29.5" r="2" fill="#FFFFFF" opacity="0.48"></circle>
+              <ellipse cx="61.5" cy="20.5" rx="4.5" ry="2.2" transform="rotate(28 61.5 20.5)" fill="#FFE4E6" opacity="0.38"></ellipse>
+
+              <ellipse cx="23.5" cy="45.5" rx="5.2" ry="2.8" fill="#FDA4AF" opacity="0.42"></ellipse>
+              <ellipse cx="64.5" cy="45.5" rx="5.2" ry="2.8" fill="#FDA4AF" opacity="0.42"></ellipse>
+
+              <path id="heart-brow-left" d="M27 30.5C29.5 28.5 34.5 28.5 37 30.2" stroke="#4C0519" stroke-width="2.2" stroke-linecap="round"></path>
+              <path id="heart-brow-right" d="M51 30.2C53.5 28.5 58.5 28.5 61 30.5" stroke="#4C0519" stroke-width="2.2" stroke-linecap="round"></path>
+
+              <g>
+                <ellipse cx="32.5" cy="38.5" rx="6.2" ry="6.8" fill="url(#eyeSclera3d)" stroke="#881337" stroke-width="0.8"></ellipse>
+                <g id="heart-pupil-left" class="transition-transform duration-75 ease-out">
+                  <circle cx="32.5" cy="38.8" r="3.7" fill="url(#eyeIris3d)"></circle>
+                  <circle cx="32.5" cy="38.8" r="1.9" fill="#090D16"></circle>
+                  <circle cx="33.8" cy="37.1" r="1.35" fill="#FFFFFF"></circle>
+                  <circle cx="31.3" cy="40.2" r="0.6" fill="#FFFFFF" opacity="0.75"></circle>
+                </g>
+                <rect x="26" y="31.5" width="13" height="14" rx="6" fill="#BE123C" class="eyelid-blink"></rect>
+              </g>
+
+              <g>
+                <ellipse cx="55.5" cy="38.5" rx="6.2" ry="6.8" fill="url(#eyeSclera3d)" stroke="#881337" stroke-width="0.8"></ellipse>
+                <g id="heart-pupil-right" class="transition-transform duration-75 ease-out">
+                  <circle cx="55.5" cy="38.8" r="3.7" fill="url(#eyeIris3d)"></circle>
+                  <circle cx="55.5" cy="38.8" r="1.9" fill="#090D16"></circle>
+                  <circle cx="56.8" cy="37.1" r="1.35" fill="#FFFFFF"></circle>
+                  <circle cx="54.3" cy="40.2" r="0.6" fill="#FFFFFF" opacity="0.75"></circle>
+                </g>
+                <rect x="49" y="31.5" width="13" height="14" rx="6" fill="#BE123C" class="eyelid-blink"></rect>
+              </g>
+
+              <g id="droplet-mouth-idle">
+                <path d="M36.5 51.5C39.5 55.8 48.5 55.8 51.5 51.5" stroke="#4C0519" stroke-width="2.8" stroke-linecap="round"></path>
+                <path d="M38.5 52.8C41 54.6 47 54.6 49.5 52.8" stroke="#FDA4AF" stroke-width="1" stroke-linecap="round" opacity="0.6"></path>
+              </g>
+
+              <g id="droplet-mouth-talk" class="hidden">
+                <ellipse id="heart-mouth-cavity" cx="44" cy="53" rx="6.2" ry="4.5" fill="url(#mouthInterior)" stroke="#4C0519" stroke-width="1.5"></ellipse>
+                <ellipse cx="44" cy="55.2" rx="3.8" ry="2" fill="#FB7185"></ellipse>
+                <path d="M39.5 50.2Q44 51.4 48.5 50.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.85"></path>
+              </g>
+            </svg>
+          </span>
+          <div class="flex flex-col items-start text-right">
+            <span id="droplet-status-label" class="font-label text-label-sm text-dark-on-surface font-semibold">اقرأ رد AI بصوت</span>
+            <span id="droplet-sub-label" class="font-label text-[10px] text-rose-300">النطق التلقائي مفعّل 🔊</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Fixed Composer Dock -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 max-w-2xl mx-auto bg-dark-surface/95 backdrop-blur-md border-t border-dark-outline-variant px-page-margin pt-gutter-sm pb-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm">
+        <!-- Capability Toggles -->
+        <div class="flex items-center justify-between gap-gutter-sm overflow-x-auto no-scrollbar">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="toggle-web-search" type="button" aria-pressed="true" class="tool-toggle shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-primary font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[16px]">language</span>
+              <span>بحث الويب الحي</span>
+            </button>
+
+            <button id="toggle-deep-think" type="button" aria-pressed="false" class="tool-toggle shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[16px]">psychology</span>
+              <span>تفكير عميق</span>
+            </button>
+          </div>
+
+          <span id="engine-status-pill" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-dark-surface-container text-[11px] font-label text-success border border-success/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>
+            <span>Gemini متصل</span>
+          </span>
+        </div>
+
+        <!-- Attached Files & Images Preview Row -->
+        <div id="attachment-preview" class="hidden flex items-center gap-gutter-sm overflow-x-auto no-scrollbar py-1"></div>
+
+        <!-- Rounded Composer Box -->
+        <form id="composer-form" class="flex items-end gap-gutter-sm p-gutter-sm rounded-xl bg-dark-surface-container border border-dark-outline-variant focus-within:border-dark-primary transition-colors">
+          <input id="file-attach-input" type="file" multiple accept="image/*,.txt,.md,.csv,.json,.js,.py,.html,.css,.ts,.xml,.log" class="hidden">
+          <button id="attach-btn" type="button" title="إرفاق صورة أو ملف برمجي/نصي" aria-label="إرفاق ملف أو صورة" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[20px]">attach_file</span>
+          </button>
+
+          <textarea id="prompt-input" rows="1" placeholder="اسأل HAZEM AI CORE أو ارفع صورة أو كوداً..." class="flex-1 bg-transparent border-0 p-gutter-xs text-dark-on-surface placeholder-dark-outline font-body text-body-md resize-none focus:ring-0 max-h-28"></textarea>
+
+          <button id="voice-input-btn" type="button" title="تحدث بالصوت" aria-label="إدخال صوتي" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[20px]">mic</span>
+          </button>
+
+          <button id="send-btn" type="submit" aria-label="إرسال الرسالة" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-accent text-light-on-primary hover:bg-dark-primary-container disabled:opacity-50 shrink-0 transition-colors">
+            <span id="send-btn-icon" class="material-symbols-outlined text-[20px]">arrow_upward</span>
+          </button>
+        </form>
+      </div>
+    </footer>
+
+    <!-- Slide-over History, Account & Security Drawer -->
+    <aside id="history-drawer" aria-label="سجل المحادثات وإعدادات الحساب" class="hidden fixed inset-0 z-50 flex">
+      <div id="drawer-backdrop" class="fixed inset-0 bg-dark-surface-container-lowest/85 backdrop-blur-xs"></div>
+      <div class="relative z-10 w-80 max-w-[85vw] h-full bg-dark-surface-container-low border-l border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md overflow-hidden">
+        <div class="flex flex-col gap-gutter-md flex-1 overflow-hidden">
+          <!-- Authenticated User Profile Card inside Drawer -->
+          <div id="drawer-user-card" class="p-3 rounded-lg bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 overflow-hidden">
+              <div id="drawer-user-avatar" class="w-10 h-10 rounded-full bg-accent text-white font-bold flex items-center justify-center shrink-0">ح</div>
+              <div class="flex flex-col overflow-hidden">
+                <div class="flex items-center gap-1">
+                  <span id="drawer-user-name" class="font-title text-label-lg text-white truncate">مستخدم ضيف</span>
+                  <span id="drawer-verified-badge" class="hidden material-symbols-outlined text-[15px] text-success" title="مؤكد عبر Gmail">verified</span>
+                </div>
+                <span id="drawer-user-email" dir="ltr" class="font-mono text-[11px] text-dark-on-surface-variant truncate text-right">guest@hazem.ai</span>
+              </div>
+            </div>
+            <button id="open-security-log-btn" type="button" title="سجل تنبيهات Gmail والأمان" class="p-2 rounded-full bg-dark-surface-container-high text-dark-primary hover:text-white shrink-0">
+              <span class="material-symbols-outlined text-[18px]">shield_lock</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] text-dark-primary">history</span>
+              <span class="font-title text-title-md text-dark-on-surface">سجل المحادثات</span>
+            </div>
+            <button id="close-drawer-btn" type="button" aria-label="إغلاق القائمة" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+
+          <!-- Search Saved Chats -->
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-dark-outline absolute right-3 top-2.5">search</span>
+            <input id="history-search-input" type="text" placeholder="ابحث في محادثاتك..." class="w-full pr-9 pl-3 py-2 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline font-body text-body-md focus:outline-none focus:border-dark-primary">
+          </div>
+
+          <!-- Dynamic Chat Sessions List -->
+          <div id="saved-chats-list" class="flex-1 overflow-y-auto flex flex-col gap-gutter-xs pr-0.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Developer Contact Card -->
+        <section aria-label="معلومات التواصل مع المبرمج" class="rounded-lg border border-dark-primary/40 bg-dark-surface-container p-3 flex flex-col gap-2.5">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] text-dark-primary">code</span>
+            <div class="flex flex-col">
+              <span class="font-title text-label-lg text-white font-semibold">عن المبرمج</span>
+              <span class="font-label text-[11px] text-dark-on-surface-variant">تطوير وبرمجة الحلول الرقمية</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-title text-label-lg text-dark-on-surface font-bold">حازم الجارحي</span>
+            <p class="font-body text-xs text-dark-on-surface-variant leading-relaxed">
+              My name is Hazem, and I am a passionate Software Engineer specializing in building modern websites, applications, and digital solutions. I love turning creative ideas into innovative, efficient, and user-friendly software that makes a real impact.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="tel:+201007872376" class="rounded-md bg-dark-surface-container-high hover:bg-dark-surface-container-highest px-2.5 py-2 flex items-center justify-center gap-1.5 text-dark-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[17px]">call</span>
+              <span class="font-label text-xs" dir="ltr">01007872376</span>
+            </a>
+            <a href="https://wa.me/201007872376" target="_blank" rel="noopener noreferrer" class="rounded-md bg-success/15 hover:bg-success/25 px-2.5 py-2 flex items-center justify-center gap-1.5 text-success transition-colors">
+              <span class="material-symbols-outlined text-[17px]">chat</span>
+              <span class="font-label text-xs">واتساب</span>
+            </a>
+          </div>
+          <a href="https://www.facebook.com/share/1FGUf3rM56/" target="_blank" rel="noopener noreferrer" class="rounded-md bg-[#1877F2]/15 hover:bg-[#1877F2]/25 px-3 py-2 flex items-center justify-center gap-2 text-[#79AEFF] transition-colors">
+            <span class="material-symbols-outlined text-[17px]">public</span>
+            <span class="font-label text-xs font-semibold">صفحة حازم على Facebook</span>
+            <span class="material-symbols-outlined text-[15px]">open_in_new</span>
+          </a>
+        </section>
+
+        <!-- Custom Persona / Training & Account Actions -->
+        <div class="pt-gutter-md border-t border-dark-outline-variant flex flex-col gap-gutter-sm shrink-0">
+          <button id="open-training-btn" type="button" class="w-full text-right p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:bg-dark-surface-container-high flex items-center justify-between gap-gutter-sm transition-colors">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-dark-primary">tune</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-dark-on-surface">تخصيص وتدريب المساعد</span>
+                <span class="font-label text-label-sm text-dark-on-surface-variant">التعليمات الدائمة ومفتاح API</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant">chevron_left</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="clear-all-history-btn" type="button" class="px-3 py-2 rounded-md bg-dark-surface-container hover:bg-dark-surface-container-high text-dark-on-surface-variant hover:text-white flex items-center justify-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[17px]">delete_sweep</span>
+              <span class="font-label text-xs">مسح السجل</span>
+            </button>
+
+            <button id="logout-btn" type="button" class="px-3 py-2 rounded-md bg-dark-error-container/30 hover:bg-dark-error-container/60 text-dark-error flex items-center justify-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[17px]">logout</span>
+              <span id="logout-btn-label" class="font-label text-xs font-semibold">تسجيل الخروج</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Security & Gmail Login Alerts Modal -->
+    <div id="security-log-modal" role="dialog" aria-modal="true" aria-label="سجل نشاط الأمان وتأكيدات Gmail" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div id="security-modal-backdrop" class="fixed inset-0 bg-dark-surface-container-lowest/85 backdrop-blur-xs"></div>
+      <div class="relative z-10 w-full max-w-lg bg-dark-surface-container-low border border-dark-outline-variant rounded-t-xl sm:rounded-xl p-gutter-lg flex flex-col gap-4 max-h-[85vh] overflow-hidden shadow-2xl">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-success/15 text-success">
+              <span class="material-symbols-outlined text-[20px]">verified_user</span>
+            </span>
+            <div class="flex flex-col">
+              <h2 class="font-title text-title-md text-white">سجل الأمان وتنبيهات Gmail</h2>
+              <p class="font-label text-xs text-dark-on-surface-variant">تأكيدات تسجيل الدخول المرسلة إلى بريدك</p>
+            </div>
+          </div>
+          <button id="close-security-modal-btn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div id="security-logs-container" class="flex-1 overflow-y-auto flex flex-col gap-2.5 pr-1">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="pt-2 border-t border-dark-outline-variant flex items-center justify-between gap-2">
+          <button id="send-test-security-alert-btn" type="button" class="px-4 py-2 rounded-full bg-accent text-white font-label text-xs font-semibold hover:bg-dark-primary-container transition-colors flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">forward_to_inbox</span>
+            <span>إرسال رسالة تأكيد تجريبية إلى Gmail</span>
+          </button>
+          <button id="switch-account-modal-btn" type="button" class="px-4 py-2 rounded-full bg-dark-surface-container text-dark-error font-label text-xs font-semibold hover:bg-dark-error-container/30 transition-colors">
+            تبديل الحساب
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Available AI Models Sheet -->
+    <div id="model-sheet" role="dialog" aria-modal="true" aria-label="قائمة نماذج الذكاء الاصطناعي المتاحة" class="hidden fixed inset-0 z-50 flex items-end justify-center">
+      <div id="model-sheet-backdrop" class="fixed inset-0 bg-dark-surface-container-lowest/85 backdrop-blur-xs"></div>
+      <div class="relative z-10 w-full max-w-2xl bg-dark-surface-container-low border-t border-dark-outline-variant rounded-t-xl p-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-dark-on-surface">نماذج HAZEM AI CORE المتاحة</h2>
+            <p class="font-label text-label-sm text-dark-on-surface-variant">اختر الشخصية والقدرة الحسابية الأنسب لمهمتك</p>
+          </div>
+          <button id="close-model-sheet-btn" type="button" aria-label="إغلاق قائمة النماذج" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-model-id="core" data-model-name="HAZEM AI CORE" class="model-option-btn w-full text-right p-gutter-md rounded-md bg-dark-surface-container border border-dark-primary flex items-start justify-between gap-gutter-md transition-colors">
+            <div class="flex items-start gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-secondary-container text-dark-on-secondary-container shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <span class="font-title text-title-md text-dark-on-surface">HAZEM AI CORE 3</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-accent text-light-on-primary font-label text-label-sm">مُوصى به</span>
+                </div>
+                <p class="font-body text-body-md text-dark-on-surface-variant">نموذج فائق السرعة والذكاء للبرمجة، التحليل، والمهام المتعددة.</p>
+              </div>
+            </div>
+            <span class="model-check material-symbols-outlined text-[20px] text-dark-primary shrink-0 mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          </button>
+
+          <button type="button" data-model-id="coding" data-model-name="HAZEM كود برو" class="model-option-btn w-full text-right p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:bg-dark-surface-container-high flex items-start justify-between gap-gutter-md transition-colors">
+            <div class="flex items-start gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container-high text-dark-primary shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[20px]">code</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-dark-on-surface">HAZEM كود برو</span>
+                <p class="font-body text-body-md text-dark-on-surface-variant">مهندس برمجيات خبير لبناء التطبيقات الكاملة، تصحيح الأخطاء، وهيكلة الأنظمة.</p>
+              </div>
+            </div>
+            <span class="model-check hidden material-symbols-outlined text-[20px] text-dark-primary shrink-0 mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          </button>
+
+          <button type="button" data-model-id="deep" data-model-name="HAZEM تفكير عميق" class="model-option-btn w-full text-right p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:bg-dark-surface-container-high flex items-start justify-between gap-gutter-md transition-colors">
+            <div class="flex items-start gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container-high text-dark-primary shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[20px]">psychology</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-dark-on-surface">HAZEM تفكير عميق</span>
+                <p class="font-body text-body-md text-dark-on-surface-variant">تحليل منطقي متسلسل متعدد الخطوات للمسائل الهندسية، المالية، والقرارات المعقدة.</p>
+              </div>
+            </div>
+            <span class="model-check hidden material-symbols-outlined text-[20px] text-dark-primary shrink-0 mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          </button>
+
+          <button type="button" data-model-id="creative" data-model-name="HAZEM كاتب إبداعي" class="model-option-btn w-full text-right p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:bg-dark-surface-container-high flex items-start justify-between gap-gutter-md transition-colors">
+            <div class="flex items-start gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container-high text-dark-primary shrink-0 mt-0.5">
+                <span class="material-symbols-outlined text-[20px]">edit_note</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-dark-on-surface">HAZEM كاتب إبداعي</span>
+                <p class="font-body text-body-md text-dark-on-surface-variant">صياغة المقالات، السيناريوهات، الخطط التسويقية، والمحتوى الأدبي بأسلوب عربي بليغ.</p>
+              </div>
+            </div>
+            <span class="model-check hidden material-symbols-outlined text-[20px] text-dark-primary shrink-0 mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Training & Live API Settings Modal -->
+    <div id="training-modal" role="dialog" aria-modal="true" aria-label="تخصيص وتدريب المساعد وربط API" class="hidden fixed inset-0 z-50 flex items-end justify-center">
+      <div id="training-modal-backdrop" class="fixed inset-0 bg-dark-surface-container-lowest/85 backdrop-blur-xs"></div>
+      <div class="relative z-10 w-full max-w-2xl bg-dark-surface-container-low border-t border-dark-outline-variant rounded-t-xl p-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-dark-on-surface">تخصيص وتدريب HAZEM AI CORE</h2>
+            <p class="font-label text-label-sm text-dark-on-surface-variant">وجّه سلوك النموذج بتعليمات دائمة أو أضف مفتاح Gemini API الخاص بك</p>
+          </div>
+          <button id="close-training-modal-btn" type="button" aria-label="إغلاق الإعدادات" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <form id="training-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-dark-on-surface">التعليمات الدائمة للنموذج (System Prompt)</span>
+            <textarea id="system-prompt-input" rows="4" placeholder="مثال: أجب دائماً باللغة العربية الواضحة، ركز على الحلول العملية..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline font-body text-body-md focus:outline-none focus:border-dark-primary">أنت HAZEM AI CORE، مساعد ذكاء اصطناعي عربي فائق الذكاء والدقة. قدم إجابات منظمة، عملية، مدعومة بالأمثلة والأكواد النظيفة عند الحاجة.</textarea>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-dark-on-surface">مفتاح Gemini API (اختياري — يعمل تلقائياً بدونه)</span>
+            <input id="api-key-input" type="password" dir="ltr" placeholder="AIzaSy... (اتركه فارغاً لاستخدام الاتصال المدمج)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder-dark-outline font-mono text-mono-md focus:outline-none focus:border-dark-primary">
+          </label>
+
+          <button type="submit" class="w-full py-gutter-md rounded-full bg-accent text-light-on-primary font-label text-label-lg hover:bg-dark-primary-container transition-colors">
+            <span>حفظ التدريب والإعدادات</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Live HTML/JS Code Preview Modal -->
+    <div id="code-preview-modal" role="dialog" aria-modal="true" aria-label="معاينة حية للكود" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6">
+      <div id="code-preview-backdrop" class="fixed inset-0 bg-dark-surface-container-lowest/90 backdrop-blur-sm"></div>
+      <div class="relative z-10 w-full max-w-4xl h-[85vh] bg-dark-surface-container-low border border-dark-outline-variant rounded-xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="flex items-center justify-between px-4 py-3 bg-dark-surface-container border-b border-dark-outline-variant">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] text-success">play_circle</span>
+            <span class="font-title text-title-md text-dark-on-surface">المعاينة الحية للتطبيق المُولّد</span>
+          </div>
+          <button id="close-preview-modal-btn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface hover:bg-dark-error-container hover:text-dark-error transition-colors">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="flex-1 bg-white w-full h-full">
+          <iframe id="live-preview-iframe" title="معاينة الكود" class="w-full h-full border-0" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+    import {
+      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      updateProfile, sendEmailVerification, sendPasswordResetEmail,
+      signOut, onAuthStateChanged, reload
+    } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDi4BxqDkwGWSQ1KnM6XveXlWd3-SOSTYc",
+      authDomain: "hazem-ai-core.firebaseapp.com",
+      projectId: "hazem-ai-core",
+      storageBucket: "hazem-ai-core.firebasestorage.app",
+      messagingSenderId: "287444016484",
+      appId: "1:287444016484:web:d4f4944f55b7bd5cb52e71"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    let authUser = null;
+    window.firebaseAuthReady = new Promise((resolve) => {
+      onAuthStateChanged(auth, (user) => { authUser = user; resolve(true); });
+    });
+    window.HazemFirebaseAuth = {
+      get user() { return authUser; },
+      async signUp(name, email, password) {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(credential.user, { displayName: name });
+        await sendEmailVerification(credential.user);
+        await signOut(auth);
+        return { email: credential.user.email, name };
+      },
+      async signIn(email, password) {
+        const credential = await signInWithEmailAndPassword(auth, email, password);
+        await reload(credential.user);
+        if (!credential.user.emailVerified) {
+          await signOut(auth);
+          const error = new Error('EMAIL_NOT_VERIFIED');
+          error.code = 'auth/email-not-verified';
+          throw error;
+        }
+        return credential.user;
+      },
+      async resetPassword(email) { return sendPasswordResetEmail(auth, email); },
+      async logout() { return signOut(auth); },
+      async refresh() { if (auth.currentUser) await reload(auth.currentUser); return auth.currentUser; }
+    };
+  </script>
+  <script type="module">
+    // =========================================================================
+    // 1. STATE & STORAGE MANAGEMENT (AUTH + CHATS + SETTINGS)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      USER_SESSION: 'hazem_ai_user_session_v3',
+      USERS_DB: 'hazem_ai_users_db_v3',
+      SECURITY_LOGS: 'hazem_ai_security_logs_v3',
+      EMAILJS_CFG: 'hazem_ai_emailjs_cfg_v3',
+      CHATS: 'hazem_ai_chats_v2',
+      ACTIVE_CHAT_ID: 'hazem_ai_active_chat_v2',
+      SYSTEM_PROMPT: 'hazem_ai_system_prompt_v2',
+      CUSTOM_API_KEY: 'hazem_ai_custom_key_v2',
+      AUTO_SPEAK: 'hazem_ai_auto_speak_v2'
+    };
+
+    let currentUser = null; // { name, email, verified, isGuest, loginTime }
+    let securityLogs = [];
+    let emailJsConfig = { serviceId: '', templateId: '', publicKey: '', webhookUrl: '' };
+    let speechRate = 1.0;
+    let isSpeechUnlocked = false;
+    let authMode = 'login'; // 'login' | 'signup'
+    let pendingAuthPayload = null;
+    let generatedOtpCode = '';
+    let otpCooldownTimer = null;
+
+    let chats = [];
+    let activeChatId = null;
+    let activeDomainMode = 'all';
+    let activeModelPersona = 'core';
+    let isWebSearchEnabled = true;
+    let isDeepThinkEnabled = false;
+    let isAutoSpeakEnabled = true;
+    let isGenerating = false;
+    let attachedFiles = [];
+
+    let customSystemPrompt = 'أنت HAZEM AI CORE، مساعد ذكاء اصطناعي عربي فائق الذكاء والدقة. قدم إجابات منظمة، عملية، مدعومة بالأمثلة والأكواد النظيفة عند الحاجة.';
+    let userCustomApiKey = '';
+
+    // Core UI References
+    const authPortal = document.getElementById('auth-portal');
+    const welcomeView = document.getElementById('welcome-view');
+    const messagesList = document.getElementById('messages-list');
+    const promptInput = document.getElementById('prompt-input');
+    const composerForm = document.getElementById('composer-form');
+    const sendBtn = document.getElementById('send-btn');
+    const sendBtnIcon = document.getElementById('send-btn-icon');
+    const newChatBtn = document.getElementById('new-chat-btn');
+    const drawer = document.getElementById('history-drawer');
+    const openDrawerBtn = document.getElementById('open-drawer-btn');
+    const closeDrawerBtn = document.getElementById('close-drawer-btn');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+    const savedChatsList = document.getElementById('saved-chats-list');
+    const historySearchInput = document.getElementById('history-search-input');
+    const historyBadge = document.getElementById('history-badge');
+
+    // =========================================================================
+    // 2. AUTHENTICATION & GMAIL VERIFICATION ENGINE
+    // =========================================================================
+    function getDeviceSummary() {
+      const ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) return 'هاتف Android • متصفح الجوال';
+      if (/iPhone|iPad/i.test(ua)) return 'جهاز iOS • Safari / Mobile';
+      if (/Windows/i.test(ua)) return 'حاسوب Windows • متصفح الويب';
+      if (/Mac/i.test(ua)) return 'حاسوب macOS • متصفح الويب';
+      return 'متصفح ويب آمن';
+    }
+
+    function recordSecurityEvent(email, actionTitle, statusLabel, otpUsed = '') {
+      const entry = {
+        id: 'sec_' + Date.now(),
+        email,
+        action: actionTitle,
+        status: statusLabel,
+        otp: otpUsed,
+        device: getDeviceSummary(),
+        timestamp: new Date().toLocaleString('ar-EG', {
+          year: 'numeric', month: 'short', day: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        })
+      };
+      securityLogs.unshift(entry);
+      securityLogs = securityLogs.slice(0, 25);
+      try {
+        localStorage.setItem(STORAGE_KEYS.SECURITY_LOGS, JSON.stringify(securityLogs));
+      } catch (err) { console.warn('Security log save error:', err); }
+    }
+
+    async function dispatchGmailVerificationAndAlert() { throw new Error('تم استبدال رموز OTP بتأكيد البريد الرسمي من Firebase.'); }
+
+    // Save EmailJS & Webhook Keys
+    document.getElementById('save-emailjs-btn').addEventListener('click', () => {
+      emailJsConfig.serviceId = document.getElementById('emailjs-service-id').value.trim();
+      emailJsConfig.templateId = document.getElementById('emailjs-template-id').value.trim();
+      emailJsConfig.publicKey = document.getElementById('emailjs-public-key').value.trim();
+      emailJsConfig.webhookUrl = document.getElementById('emailjs-webhook-url').value.trim();
+      try {
+        localStorage.setItem(STORAGE_KEYS.EMAILJS_CFG, JSON.stringify(emailJsConfig));
+      } catch (_) {}
+      showToast('تم حفظ إعدادات الإرسال لبريد العميل بنجاح');
+    });
+    // Save EmailJS Keys
+    document.getElementById('save-emailjs-btn').addEventListener('click', () => {
+      emailJsConfig.serviceId = document.getElementById('emailjs-service-id').value.trim();
+      emailJsConfig.templateId = document.getElementById('emailjs-template-id').value.trim();
+      emailJsConfig.publicKey = document.getElementById('emailjs-public-key').value.trim();
+      try {
+        localStorage.setItem(STORAGE_KEYS.EMAILJS_CFG, JSON.stringify(emailJsConfig));
+      } catch (_) {}
+      showToast('تم حفظ إعدادات الإرسال إلى Gmail بنجاح');
+    });
+
+    // Switch Login / Signup Tabs
+    const tabLoginBtn = document.getElementById('tab-login-btn');
+    const tabSignupBtn = document.getElementById('tab-signup-btn');
+    const authNameField = document.getElementById('auth-name-field');
+    const authSubmitLabel = document.getElementById('auth-submit-label');
+
+    function setAuthTab(mode) {
+      authMode = mode;
+      document.getElementById('auth-error-box').classList.add('hidden');
+      if (mode === 'signup') {
+        tabSignupBtn.className = 'py-2 rounded-full bg-accent text-white font-label text-label-lg font-semibold transition-all';
+        tabLoginBtn.className = 'py-2 rounded-full text-dark-on-surface-variant hover:text-white font-label text-label-lg transition-all';
+        authNameField.classList.remove('hidden');
+        authSubmitLabel.textContent = 'إنشاء الحساب وإرسال رابط تأكيد البريد';
+      } else {
+        tabLoginBtn.className = 'py-2 rounded-full bg-accent text-white font-label text-label-lg font-semibold transition-all';
+        tabSignupBtn.className = 'py-2 rounded-full text-dark-on-surface-variant hover:text-white font-label text-label-lg transition-all';
+        authNameField.classList.add('hidden');
+        authSubmitLabel.textContent = 'تسجيل الدخول بعد تأكيد البريد';
+      }
+    }
+
+    tabLoginBtn.addEventListener('click', () => setAuthTab('login'));
+    tabSignupBtn.addEventListener('click', () => setAuthTab('signup'));
+
+    // Toggle Password Visibility
+    document.getElementById('toggle-auth-pass-btn').addEventListener('click', (e) => {
+      const passInput = document.getElementById('auth-password-input');
+      const icon = e.currentTarget.querySelector('span');
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        passInput.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    });
+
+    // Firebase Email/Password authentication with mandatory email verification.
+    document.getElementById('auth-credentials-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById('auth-error-box');
+      const errorText = document.getElementById('auth-error-text');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const emailVal = document.getElementById('auth-email-input').value.trim().toLowerCase();
+      const passVal = document.getElementById('auth-password-input').value;
+      const nameVal = document.getElementById('auth-name-input').value.trim();
+      errorBox.classList.add('hidden');
+      if (!emailVal || !emailVal.includes('@')) {
+        errorText.textContent = 'يرجى إدخال بريد إلكتروني صحيح.';
+        errorBox.classList.remove('hidden'); return;
+      }
+      if (passVal.length < 6) {
+        errorText.textContent = 'كلمة المرور يجب أن تكون 6 أحرف على الأقل.';
+        errorBox.classList.remove('hidden'); return;
+      }
+      if (authMode === 'signup' && nameVal.length < 2) {
+        errorText.textContent = 'يرجى إدخال اسمك الكامل.';
+        errorBox.classList.remove('hidden'); return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-60');
+      try {
+        await window.firebaseAuthReady;
+        if (!window.HazemFirebaseAuth) throw new Error('تعذر تحميل نظام Firebase. تحقق من اتصال الإنترنت.');
+        if (authMode === 'signup') {
+          await window.HazemFirebaseAuth.signUp(nameVal, emailVal, passVal);
+          errorText.textContent = 'تم إنشاء الحساب وإرسال رابط التحقق إلى بريدك. افتح الرسالة واضغط «تأكيد البريد»، ثم ارجع وسجّل الدخول.';
+          errorBox.classList.remove('hidden');
+          setAuthTab('login');
+          document.getElementById('auth-email-input').value = emailVal;
+          document.getElementById('auth-password-input').value = '';
+        } else {
+          const user = await window.HazemFirebaseAuth.signIn(emailVal, passVal);
+          const displayName = user.displayName || emailVal.split('@')[0];
+          recordSecurityEvent(emailVal, 'تسجيل دخول عبر Firebase', 'تم التحقق من البريد الإلكتروني', '');
+          completeUserLogin({ name: displayName, email: emailVal, verified: true, isGuest: false, loginTime: Date.now() });
+        }
+      } catch (err) {
+        console.error('Firebase authentication error:', err);
+        const messages = {
+          'auth/email-not-verified': 'حسابك لم يتم تأكيده بعد. افتح رسالة Firebase في بريدك واضغط رابط تأكيد البريد، ثم حاول تسجيل الدخول.',
+          'auth/email-already-in-use': 'هذا البريد مسجل بالفعل. انتقل إلى تسجيل الدخول.',
+          'auth/invalid-credential': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+          'auth/user-not-found': 'لا يوجد حساب بهذا البريد. أنشئ حساباً جديداً أولاً.',
+          'auth/wrong-password': 'كلمة المرور غير صحيحة.',
+          'auth/weak-password': 'كلمة المرور ضعيفة. استخدم 6 أحرف على الأقل.',
+          'auth/invalid-email': 'صيغة البريد الإلكتروني غير صحيحة.',
+          'auth/too-many-requests': 'محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.',
+          'auth/network-request-failed': 'تعذر الاتصال. تحقق من الإنترنت وحاول مجدداً.'
+        };
+        errorText.textContent = messages[err.code] || err.message || 'حدث خطأ أثناء الاتصال بنظام الحسابات. حاول مرة أخرى.';
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-60');
+      }
+    });
+
+    // Password reset through Firebase.
+    const resetPasswordBtn = document.createElement('button');
+    resetPasswordBtn.type = 'button';
+    resetPasswordBtn.className = 'text-sm text-dark-primary hover:underline self-center';
+    resetPasswordBtn.textContent = 'نسيت كلمة المرور؟ إرسال رابط استعادة';
+    document.getElementById('auth-credentials-form').appendChild(resetPasswordBtn);
+    resetPasswordBtn.addEventListener('click', async () => {
+      const email = document.getElementById('auth-email-input').value.trim().toLowerCase();
+      const errorBox = document.getElementById('auth-error-box');
+      const errorText = document.getElementById('auth-error-text');
+      if (!email || !email.includes('@')) {
+        errorText.textContent = 'اكتب بريدك الإلكتروني أولاً لإرسال رابط استعادة كلمة المرور.';
+        errorBox.classList.remove('hidden'); return;
+      }
+      try {
+        await window.firebaseAuthReady;
+        await window.HazemFirebaseAuth.resetPassword(email);
+        errorText.textContent = 'تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني.';
+      } catch (err) {
+        errorText.textContent = err.code === 'auth/user-not-found' ? 'لا يوجد حساب مسجل بهذا البريد.' : 'تعذر إرسال رابط الاستعادة. تحقق من البريد والإنترنت.';
+      }
+      errorBox.classList.remove('hidden');
+    });
+
+    // Google OAuth is not configured yet; do not simulate Google authentication.
+    document.getElementById('google-quick-login-btn').addEventListener('click', () => {
+      const errorBox = document.getElementById('auth-error-box');
+      document.getElementById('auth-error-text').textContent = 'تسجيل Google المباشر سيتم تفعيله بعد إعداد OAuth. استخدم البريد الإلكتروني وكلمة المرور حالياً.';
+      errorBox.classList.remove('hidden');
+    });
+
+    function openOtpVerificationStep(email) {
+      document.getElementById('auth-step-credentials').classList.add('hidden');
+      document.getElementById('auth-step-otp').classList.remove('hidden');
+      document.getElementById('otp-target-email').textContent = email;
+      document.getElementById('otp-error-box').classList.add('hidden');
+
+      const inputs = document.querySelectorAll('.otp-digit-input');
+      inputs.forEach(inp => inp.value = '');
+      if (inputs[0]) inputs[0].focus();
+      startResendCooldown();
+    }
+
+    function startResendCooldown() {
+      const btn = document.getElementById('resend-otp-btn');
+      const label = document.getElementById('resend-otp-label');
+      let sec = 30;
+      btn.disabled = true;
+      btn.classList.add('opacity-50');
+      if (otpCooldownTimer) clearInterval(otpCooldownTimer);
+      otpCooldownTimer = setInterval(() => {
+        sec--;
+        if (sec <= 0) {
+          clearInterval(otpCooldownTimer);
+          btn.disabled = false;
+          btn.classList.remove('opacity-50');
+          label.textContent = 'إعادة إرسال الرمز إلى Gmail';
+        } else {
+          label.textContent = `إعادة الإرسال متاحة خلال (${sec}ث)`;
+        }
+      }, 1000);
+    }
+
+    // OTP Inputs Auto-Advance & Paste Support
+    const otpInputs = document.querySelectorAll('.otp-digit-input');
+    otpInputs.forEach((input, idx) => {
+      input.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/\D/g, '');
+        e.target.value = val.slice(0, 1);
+        if (val && idx < otpInputs.length - 1) {
+          otpInputs[idx + 1].focus();
+        }
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+          otpInputs[idx - 1].focus();
+        }
+      });
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasted = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+        pasted.split('').forEach((ch, i) => {
+          if (otpInputs[i]) otpInputs[i].value = ch;
+        });
+      });
+    });
+
+    // Verify 6-Digit OTP Form
+    document.getElementById('otp-verify-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = Array.from(otpInputs).map(i => i.value).join('');
+      const errBox = document.getElementById('otp-error-box');
+
+      if (entered !== generatedOtpCode) {
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      document.getElementById('gmail-inbox-banner').classList.add('hidden');
+
+      recordSecurityEvent(
+        pendingAuthPayload.email,
+        'تم تأكيد الهوية عبر رمز Gmail بنجاح',
+        'موثّق ومؤمّن',
+        entered
+      );
+
+      completeUserLogin({
+        name: pendingAuthPayload.name,
+        email: pendingAuthPayload.email,
+        verified: true,
+        isGuest: false,
+        loginTime: Date.now()
+      });
+    });
+
+    document.getElementById('resend-otp-btn').addEventListener('click', async () => {
+      if (!pendingAuthPayload) return;
+      generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+      await dispatchGmailVerificationAndAlert(
+        pendingAuthPayload.email,
+        pendingAuthPayload.name,
+        generatedOtpCode,
+        pendingAuthPayload.isNewAccount
+      );
+      startResendCooldown();
+    });
+
+    document.getElementById('back-to-login-btn').addEventListener('click', () => {
+      document.getElementById('auth-step-otp').classList.add('hidden');
+      document.getElementById('auth-step-credentials').classList.remove('hidden');
+    });
+
+    // Guest Login
+    document.getElementById('guest-login-btn').addEventListener('click', () => {
+      completeUserLogin({
+        name: 'زائر ضيف',
+        email: 'guest@hazem.ai',
+        verified: false,
+        isGuest: true,
+        loginTime: Date.now()
+      });
+    });
+
+    function completeUserLogin(userObj) {
+      currentUser = userObj;
+      if (userObj.isGuest) {
+        try { localStorage.setItem(STORAGE_KEYS.USER_SESSION, JSON.stringify(userObj)); } catch (_) {}
+      } else {
+        try { localStorage.removeItem(STORAGE_KEYS.USER_SESSION); } catch (_) {}
+      }
+
+      applyUserToUI();
+      authPortal.classList.add('hidden');
+      showToast(userObj.verified
+        ? `تم تأكيد دخولك عبر Gmail بنجاح يا ${userObj.name}`
+        : `أهلاً بك يا ${userObj.name}`
+      );
+    }
+
+    function applyUserToUI() {
+      if (!currentUser) return;
+      const initial = (currentUser.name || 'ح').trim().charAt(0).toUpperCase();
+      document.getElementById('header-user-avatar').textContent = initial;
+      document.getElementById('drawer-user-avatar').textContent = initial;
+      document.getElementById('drawer-user-name').textContent = currentUser.name;
+      document.getElementById('drawer-user-email').textContent = currentUser.email;
+
+      const verifiedBadge = document.getElementById('drawer-verified-badge');
+      const logoutLabel = document.getElementById('logout-btn-label');
+      const welcomeTitle = document.getElementById('welcome-user-title');
+
+      if (currentUser.verified) {
+        verifiedBadge.classList.remove('hidden');
+      } else {
+        verifiedBadge.classList.add('hidden');
+      }
+
+      if (currentUser.isGuest) {
+        logoutLabel.textContent = 'تسجيل الدخول';
+        welcomeTitle.textContent = 'أهلاً بك في مساعد HAZEM AI CORE';
+      } else {
+        logoutLabel.textContent = 'تسجيل الخروج';
+        welcomeTitle.textContent = `أهلاً بك يا ${currentUser.name} في HAZEM AI CORE`;
+      }
+    }
+
+    // Logout & Account Security Modal Handlers
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      try { if (window.HazemFirebaseAuth) await window.HazemFirebaseAuth.logout(); } catch (err) { console.warn('Firebase sign out:', err); }
+      currentUser = null;
+      try { localStorage.removeItem(STORAGE_KEYS.USER_SESSION); } catch (_) {}
+      drawer.classList.add('hidden');
+      document.getElementById('auth-step-otp').classList.add('hidden');
+      document.getElementById('auth-step-credentials').classList.remove('hidden');
+      authPortal.classList.remove('hidden');
+      showToast('تم تسجيل الخروج بأمان');
+    });
+
+    const securityModal = document.getElementById('security-log-modal');
+    document.getElementById('header-account-btn').addEventListener('click', () => {
+      renderSecurityLogs();
+      securityModal.classList.remove('hidden');
+    });
+    document.getElementById('open-security-log-btn').addEventListener('click', () => {
+      drawer.classList.add('hidden');
+      renderSecurityLogs();
+      securityModal.classList.remove('hidden');
+    });
+    document.getElementById('close-security-modal-btn').addEventListener('click', () => {
+      securityModal.classList.add('hidden');
+    });
+    document.getElementById('security-modal-backdrop').addEventListener('click', () => {
+      securityModal.classList.add('hidden');
+    });
+    document.getElementById('switch-account-modal-btn').addEventListener('click', () => {
+      securityModal.classList.add('hidden');
+      document.getElementById('logout-btn').click();
+    });
+    document.getElementById('send-test-security-alert-btn').addEventListener('click', async () => {
+      const targetEmail = (currentUser && !currentUser.isGuest && currentUser.email)
+        ? currentUser.email
+        : (document.getElementById('auth-email-input').value.trim() || '');
+      if (!targetEmail || !targetEmail.includes('@')) {
+        showToast('يرجى تسجيل الدخول ببريد Gmail أولاً لإرسال التأكيد إليه');
+        return;
+      }
+      try {
+        await window.firebaseAuthReady;
+        const user = window.HazemFirebaseAuth.user;
+        if (user && !user.emailVerified) {
+          const { sendEmailVerification } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+          await sendEmailVerification(user);
+          showToast('تم إرسال رابط تأكيد Firebase مرة أخرى إلى بريدك.');
+        } else {
+          showToast('بريد الحساب مؤكد بالفعل.');
+        }
+      } catch (_) { showToast('سجّل الدخول أولاً لإعادة إرسال تأكيد البريد.'); }
+    });
+
+    // =========================================================================
+    // 3. INITIALIZE SAVED STATE
+    // =========================================================================
+    function loadSavedState() {
+      try {
+        const savedEmailCfg = localStorage.getItem(STORAGE_KEYS.EMAILJS_CFG);
+        if (savedEmailCfg) {
+          emailJsConfig = JSON.parse(savedEmailCfg) || emailJsConfig;
+          document.getElementById('emailjs-service-id').value = emailJsConfig.serviceId || '';
+          document.getElementById('emailjs-template-id').value = emailJsConfig.templateId || '';
+          document.getElementById('emailjs-public-key').value = emailJsConfig.publicKey || '';
+          document.getElementById('emailjs-webhook-url').value = emailJsConfig.webhookUrl || '';
+        }
+
+        const savedSecLogs = localStorage.getItem(STORAGE_KEYS.SECURITY_LOGS);
+        if (savedSecLogs) {
+          securityLogs = JSON.parse(savedSecLogs) || [];
+        }
+
+        // Authentication sessions are restored only from Firebase, never from localStorage.
+        localStorage.removeItem(STORAGE_KEYS.USER_SESSION);
+
+        const savedPrompt = localStorage.getItem(STORAGE_KEYS.SYSTEM_PROMPT);
+        if (savedPrompt) customSystemPrompt = savedPrompt;
+
+        const savedKey = localStorage.getItem(STORAGE_KEYS.CUSTOM_API_KEY);
+        if (savedKey) userCustomApiKey = savedKey;
+
+        const savedAutoSpeak = localStorage.getItem(STORAGE_KEYS.AUTO_SPEAK);
+        isAutoSpeakEnabled = savedAutoSpeak !== 'false';
+        updateAutoSpeakUI();
+
+        const rawChats = localStorage.getItem(STORAGE_KEYS.CHATS);
+        if (rawChats) {
+          chats = JSON.parse(rawChats) || [];
+        }
+
+        const savedActiveId = localStorage.getItem(STORAGE_KEYS.ACTIVE_CHAT_ID);
+        if (savedActiveId && chats.some(c => c.id === savedActiveId)) {
+          loadChatSession(savedActiveId);
+        }
+        renderSavedChatsList();
+      } catch (e) {
+        console.warn('Storage load error:', e);
+      }
+    }
+
+    function saveChatsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CHATS, JSON.stringify(chats));
+        if (activeChatId) {
+          localStorage.setItem(STORAGE_KEYS.ACTIVE_CHAT_ID, activeChatId);
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.ACTIVE_CHAT_ID);
+        }
+        renderSavedChatsList();
+      } catch (e) {
+        console.warn('Storage save error:', e);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastText = document.getElementById('toast-text').querySelector('span:last-child');
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-3');
+      }, 2500);
+    }
+
+    // =========================================================================
+    // 10. COPY & 3D HEART COMPANION REAL ARABIC VOICE ENGINE
+    // =========================================================================
+    window.copyResponseText = function(btn) {
+      const article = btn.closest('article');
+      const textEl = article ? article.querySelector('.ai-speech-text') : null;
+      const text = textEl ? textEl.innerText.trim() : '';
+      if (text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+      const label = btn.querySelector('span:last-child');
+      if (label) {
+        const old = label.textContent;
+        label.textContent = 'تم النسخ';
+        setTimeout(() => { label.textContent = old; }, 1600);
+      }
+    };
+
+    const dropletBuddyBtn = document.getElementById('droplet-buddy-btn');
+    const dropletJellyWrap = document.getElementById('droplet-jelly-wrap');
+    const dropletStatusLabel = document.getElementById('droplet-status-label');
+    const dropletSubLabel = document.getElementById('droplet-sub-label');
+    const dropletMouthIdle = document.getElementById('droplet-mouth-idle');
+    const dropletMouthTalk = document.getElementById('droplet-mouth-talk');
+    const heartMouthCavity = document.getElementById('heart-mouth-cavity');
+    const autoSpeakBtn = document.getElementById('auto-speak-btn');
+    const autoSpeakIcon = document.getElementById('auto-speak-icon');
+    const voiceSpeedBtn = document.getElementById('voice-speed-btn');
+    let talkAnimInterval = null;
+    let isSpeaking = false;
+    let speechQueueCancelFlag = false;
+
+    // Unlock browser speech synthesis on first user gesture (crucial for mobile & Chrome)
+    function unlockBrowserSpeech() {
+      if (isSpeechUnlocked || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.getVoices();
+        const silentUtterance = new SpeechSynthesisUtterance('');
+        silentUtterance.volume = 0;
+        window.speechSynthesis.speak(silentUtterance);
+        isSpeechUnlocked = true;
+      } catch (_) {}
+    }
+    ['click', 'touchstart', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, unlockBrowserSpeech, { once: true, passive: true });
+    });
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    voiceSpeedBtn.addEventListener('click', () => {
+      const speeds = [1.0, 1.2, 1.4, 0.85];
+      const nextIdx = (speeds.indexOf(speechRate) + 1) % speeds.length;
+      speechRate = speeds[nextIdx];
+      voiceSpeedBtn.textContent = speechRate.toFixed(1) + 'x';
+      showToast(`سرعة صوت القلب: ${speechRate}x`);
+    });
+
+    function updateAutoSpeakUI() {
+      autoSpeakBtn.setAttribute('aria-pressed', String(isAutoSpeakEnabled));
+      if (isAutoSpeakEnabled) {
+        autoSpeakBtn.classList.add('bg-rose-500/20', 'text-rose-300', 'border-rose-500/60');
+        autoSpeakBtn.classList.remove('bg-dark-surface-container', 'text-dark-on-surface-variant', 'border-dark-outline-variant');
+        autoSpeakIcon.textContent = 'volume_up';
+        if (dropletSubLabel && !isSpeaking) dropletSubLabel.textContent = 'النطق التلقائي مفعّل 🔊';
+      } else {
+        autoSpeakBtn.classList.remove('bg-rose-500/20', 'text-rose-300', 'border-rose-500/60');
+        autoSpeakBtn.classList.add('bg-dark-surface-container', 'text-dark-on-surface-variant', 'border-dark-outline-variant');
+        autoSpeakIcon.textContent = 'volume_off';
+        if (dropletSubLabel && !isSpeaking) dropletSubLabel.textContent = 'اضغط لسماع رد AI';
+      }
+    }
+
+    autoSpeakBtn.addEventListener('click', () => {
+      unlockBrowserSpeech();
+      isAutoSpeakEnabled = !isAutoSpeakEnabled;
+      localStorage.setItem(STORAGE_KEYS.AUTO_SPEAK, String(isAutoSpeakEnabled));
+      updateAutoSpeakUI();
+      if (!isAutoSpeakEnabled && isSpeaking) {
+        stopHeartSpeech();
+      }
+      showToast(isAutoSpeakEnabled ? 'تم تفعيل القراءة الصوتية التلقائية لردود AI' : 'تم إيقاف القراءة التلقائية');
+    });
+
+    function setDropletThinking(thinking) {
+      if (isSpeaking) return;
+      const browL = document.getElementById('heart-brow-left');
+      const browR = document.getElementById('heart-brow-right');
+      if (thinking) {
+        dropletStatusLabel.textContent = 'أفكر في ردك...';
+        if (dropletSubLabel) dropletSubLabel.textContent = 'جاري التحليل بعمق';
+        dropletJellyWrap.classList.remove('heart-mascot-idle');
+        dropletJellyWrap.classList.add('heart-mascot-active');
+        dropletBuddyBtn.classList.add('heart-glow-active');
+        if (browL) browL.setAttribute('transform', 'translate(0, -1.8) rotate(-6 32 30)');
+        if (browR) browR.setAttribute('transform', 'translate(0, -1.8) rotate(6 56 30)');
+      } else {
+        dropletStatusLabel.textContent = 'اقرأ رد AI بصوت';
+        if (dropletSubLabel) dropletSubLabel.textContent = isAutoSpeakEnabled ? 'النطق التلقائي مفعّل 🔊' : 'اضغط لسماع رد AI';
+        dropletJellyWrap.classList.remove('heart-mascot-active');
+        dropletJellyWrap.classList.add('heart-mascot-idle');
+        dropletBuddyBtn.classList.remove('heart-glow-active');
+        if (browL) browL.removeAttribute('transform');
+        if (browR) browR.removeAttribute('transform');
+      }
+    }
+
+    function setTalkingState(active) {
+      isSpeaking = active;
+      if (active) {
+        dropletStatusLabel.textContent = 'يقرأ رد الذكاء الاصطناعي...';
+        if (dropletSubLabel) dropletSubLabel.textContent = 'اضغط لإيقاف الصوت';
+        dropletJellyWrap.classList.remove('heart-mascot-idle');
+        dropletJellyWrap.classList.add('heart-mascot-active');
+        dropletBuddyBtn.classList.add('heart-glow-active');
+        dropletMouthIdle.classList.add('hidden');
+        dropletMouthTalk.classList.remove('hidden');
+        if (talkAnimInterval) clearInterval(talkAnimInterval);
+        talkAnimInterval = setInterval(() => {
+          if (heartMouthCavity) {
+            const currentRy = parseFloat(heartMouthCavity.getAttribute('ry') || '4.5');
+            const nextRy = currentRy > 3.2 ? (1.7 + Math.random() * 1.1) : (4.3 + Math.random() * 1.7);
+            heartMouthCavity.setAttribute('ry', nextRy.toFixed(1));
+          }
+        }, 125);
+      } else {
+        dropletStatusLabel.textContent = 'اقرأ رد AI بصوت';
+        if (dropletSubLabel) dropletSubLabel.textContent = isAutoSpeakEnabled ? 'النطق التلقائي مفعّل 🔊' : 'اضغط لسماع رد AI';
+        dropletJellyWrap.classList.remove('heart-mascot-active');
+        dropletJellyWrap.classList.add('heart-mascot-idle');
+        dropletBuddyBtn.classList.remove('heart-glow-active');
+        dropletMouthTalk.classList.add('hidden');
+        dropletMouthIdle.classList.remove('hidden');
+        if (talkAnimInterval) {
+          clearInterval(talkAnimInterval);
+          talkAnimInterval = null;
+        }
+      }
+    }
+
+    function stopHeartSpeech() {
+      speechQueueCancelFlag = true;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      setTalkingState(false);
+    }
+
+    function cleanTextForSpeech(raw) {
+      return raw
+        .replace(/```[\s\S]*?```/g, ' . يوجد كود برمجي مرفق في الشاشة . ')
+        .replace(/`([^`]+)`/g, ' $1 ')
+        .replace(/[#*_~>\[\]()|]/g, ' ')
+        .replace(/https?:\/\/\S+/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // Split long Arabic text into natural sentence chunks so mobile/desktop TTS never cuts off
+    function splitTextIntoSentences(text) {
+      const rawParts = text.split(/([.،!؟?\n]+)/);
+      const chunks = [];
+      let current = '';
+      for (let i = 0; i < rawParts.length; i++) {
+        current += rawParts[i];
+        if (current.length >= 130 && /[.،!؟?\n]/.test(rawParts[i])) {
+          if (current.trim()) chunks.push(current.trim());
+          current = '';
+        }
+      }
+      if (current.trim()) chunks.push(current.trim());
+      return chunks.length ? chunks : [text];
+    }
+
+    function getBestArabicVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      return (
+        voices.find(v => v.lang === 'ar-EG') ||
+        voices.find(v => v.lang === 'ar-SA') ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar')) ||
+        null
+      );
+    }
+
+    function speakText(rawText) {
+      if (!('speechSynthesis' in window)) {
+        showToast('متصفحك لا يدعم القراءة الصوتية');
+        return;
+      }
+      const cleaned = cleanTextForSpeech(rawText);
+      if (!cleaned) return;
+
+      unlockBrowserSpeech();
+      window.speechSynthesis.cancel();
+      speechQueueCancelFlag = false;
+
+      const chunks = splitTextIntoSentences(cleaned);
+      const arabicVoice = getBestArabicVoice();
+      let index = 0;
+
+      setTalkingState(true);
+
+      function speakNextChunk() {
+        if (speechQueueCancelFlag || index >= chunks.length) {
+          setTalkingState(false);
+          return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(chunks[index]);
+        utterance.lang = arabicVoice?.lang || 'ar-EG';
+        utterance.rate = speechRate;
+        utterance.pitch = 1.04;
+        if (arabicVoice) utterance.voice = arabicVoice;
+
+        utterance.onboundary = () => {
+          if (heartMouthCavity) {
+            heartMouthCavity.setAttribute('ry', (3.5 + Math.random() * 2.3).toFixed(1));
+          }
+        };
+
+        utterance.onend = () => {
+          index++;
+          speakNextChunk();
+        };
+
+        utterance.onerror = () => {
+          setTalkingState(false);
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      speakNextChunk();
+    }
+
+    window.speakSpecificMessage = function(btn) {
+      if (isSpeaking) {
+        stopHeartSpeech();
+        return;
+      }
+      const article = btn.closest('article');
+      const textEl = article ? article.querySelector('.ai-speech-text') : null;
+      const text = textEl ? textEl.innerText.trim() : '';
+      if (text) speakText(text);
+    };
+
+    function speakLatestMessage() {
+      if (isSpeaking) {
+        stopHeartSpeech();
+        return;
+      }
+      const speechBlocks = document.querySelectorAll('.ai-speech-text');
+      const latestBlock = speechBlocks[speechBlocks.length - 1];
+      const textToRead = latestBlock
+        ? latestBlock.innerText.trim()
+        : 'أهلاً بك في مساعد حازم الذكي. اكتب سؤالك وسأقرأ لك إجابة الذكاء الاصطناعي بصوت واضح.';
+      speakText(textToRead);
+    }
+
+    dropletBuddyBtn.addEventListener('click', speakLatestMessage);
+
+    // =========================================================================
+    // 10B. REALISTIC SCROLL-FOLLOWING INERTIA & EYE TRACKING PHYSICS
+    // =========================================================================
+    (function initHeartCompanionPhysics() {
+      const follower = document.getElementById('mascot-scroll-follower');
+      const pupilL = document.getElementById('heart-pupil-left');
+      const pupilR = document.getElementById('heart-pupil-right');
+      if (!follower) return;
+
+      let lastScrollY = window.scrollY || 0;
+      let currentOffsetY = 0;
+      let targetOffsetY = 0;
+      let currentTilt = 0;
+      let targetTilt = 0;
+      let lookX = 0;
+      let lookY = 0;
+
+      window.addEventListener('scroll', () => {
+        const nowY = window.scrollY || 0;
+        const deltaY = nowY - lastScrollY;
+        lastScrollY = nowY;
+
+        targetOffsetY = Math.max(-26, Math.min(26, deltaY * 0.65));
+        targetTilt = Math.max(-8, Math.min(8, deltaY * 0.22));
+
+        lookY = Math.max(-2.4, Math.min(2.4, deltaY * 0.12));
+        lookX = deltaY > 0 ? -0.8 : 0.6;
+        updatePupilGaze();
+      }, { passive: true });
+
+      window.addEventListener('pointermove', (e) => {
+        const rect = follower.getBoundingClientRect();
+        const centerX = rect.left + rect.width - 55;
+        const centerY = rect.top + rect.height / 2;
+        const dx = e.clientX - centerX;
+        const dy = e.clientY - centerY;
+        const dist = Math.hypot(dx, dy) || 1;
+        const maxShift = 2.2;
+        lookX = (dx / dist) * Math.min(maxShift, dist / 60);
+        lookY = (dy / dist) * Math.min(maxShift, dist / 60);
+        updatePupilGaze();
+      }, { passive: true });
+
+      function updatePupilGaze() {
+        const t = `translate(${lookX.toFixed(2)}px, ${lookY.toFixed(2)}px)`;
+        if (pupilL) pupilL.style.transform = t;
+        if (pupilR) pupilR.style.transform = t;
+      }
+
+      function animateSpringPhysics() {
+        currentOffsetY += (targetOffsetY - currentOffsetY) * 0.12;
+        currentTilt += (targetTilt - currentTilt) * 0.12;
+
+        targetOffsetY *= 0.86;
+        targetTilt *= 0.86;
+
+        follower.style.transform = `translate3d(0, ${currentOffsetY.toFixed(2)}px, 0)`;
+        if (dropletBuddyBtn) {
+          dropletBuddyBtn.style.transform = `rotate(${currentTilt.toFixed(2)}deg)`;
+        }
+        requestAnimationFrame(animateSpringPhysics);
+      }
+
+      requestAnimationFrame(animateSpringPhysics);
+    })();
+
+    // =========================================================================
+    // 11. COMPOSER, VOICE INPUT & UI CONTROLS WIRING
+    // =========================================================================
+    promptInput.addEventListener('input', () => {
+      promptInput.style.height = 'auto';
+      promptInput.style.height = Math.min(promptInput.scrollHeight, 112) + 'px';
+    });
+
+    promptInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendPrompt(promptInput.value);
+      }
+    });
+
+    composerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendPrompt(promptInput.value);
+    });
+
+    newChatBtn.addEventListener('click', () => {
+      activeChatId = null;
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_CHAT_ID);
+      messagesList.innerHTML = '';
+      messagesList.classList.add('hidden');
+      welcomeView.classList.remove('hidden');
+      renderSavedChatsList();
+    });
+
+    document.querySelectorAll('.starter-card').forEach(card => {
+      card.addEventListener('click', () => {
+        sendPrompt(card.getAttribute('data-prompt') || '');
+      });
+    });
+
+    // Domain Mode Filter Chips
+    document.querySelectorAll('.mode-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        activeDomainMode = chip.getAttribute('data-mode') || 'all';
+        document.querySelectorAll('.mode-chip').forEach(c => {
+          c.setAttribute('aria-pressed', 'false');
+          c.className = 'mode-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high transition-colors';
+        });
+        chip.setAttribute('aria-pressed', 'true');
+        chip.className = 'mode-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-primary font-label text-label-sm transition-colors';
+      });
+    });
+
+    // Capability Toggles (Web Search & Deep Think)
+    const toggleWebSearchBtn = document.getElementById('toggle-web-search');
+    const toggleDeepThinkBtn = document.getElementById('toggle-deep-think');
+
+    function updateToggleStyle(btn, active) {
+      btn.setAttribute('aria-pressed', String(active));
+      if (active) {
+        btn.className = 'tool-toggle shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-primary font-label text-label-sm transition-colors';
+      } else {
+        btn.className = 'tool-toggle shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors';
+      }
+    }
+
+    toggleWebSearchBtn.addEventListener('click', () => {
+      isWebSearchEnabled = !isWebSearchEnabled;
+      updateToggleStyle(toggleWebSearchBtn, isWebSearchEnabled);
+      showToast(isWebSearchEnabled ? 'تم تفعيل بحث الويب الحي' : 'تم إيقاف بحث الويب');
+    });
+
+    toggleDeepThinkBtn.addEventListener('click', () => {
+      isDeepThinkEnabled = !isDeepThinkEnabled;
+      updateToggleStyle(toggleDeepThinkBtn, isDeepThinkEnabled);
+      showToast(isDeepThinkEnabled ? 'تم تفعيل وضع التفكير العميق' : 'تم إيقاف التفكير العميق');
+    });
+
+    // Voice Dictation (Arabic)
+    const voiceInputBtn = document.getElementById('voice-input-btn');
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      const recognition = new SpeechRec();
+      recognition.lang = 'ar-EG';
+      recognition.interimResults = false;
+      voiceInputBtn.addEventListener('click', () => {
+        voiceInputBtn.classList.add('text-accent', 'animate-pulse');
+        showToast('تحدث الآن باللغة العربية...');
+        recognition.start();
+      });
+      recognition.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript || '';
+        promptInput.value = (promptInput.value ? promptInput.value + ' ' : '') + transcript;
+        voiceInputBtn.classList.remove('text-accent', 'animate-pulse');
+      };
+      recognition.onerror = () => voiceInputBtn.classList.remove('text-accent', 'animate-pulse');
+      recognition.onend = () => voiceInputBtn.classList.remove('text-accent', 'animate-pulse');
+    }
+
+    // Drawer & Modals Wiring
+    openDrawerBtn.addEventListener('click', () => {
+      renderSavedChatsList();
+      drawer.classList.remove('hidden');
+    });
+    closeDrawerBtn.addEventListener('click', () => drawer.classList.add('hidden'));
+    drawerBackdrop.addEventListener('click', () => drawer.classList.add('hidden'));
+
+    const modelSheet = document.getElementById('model-sheet');
+    const modelSelectorBtn = document.getElementById('model-selector-btn');
+    const closeModelSheetBtn = document.getElementById('close-model-sheet-btn');
+    const modelSheetBackdrop = document.getElementById('model-sheet-backdrop');
+    const activeModelName = document.getElementById('active-model-name');
+
+    modelSelectorBtn.addEventListener('click', () => modelSheet.classList.remove('hidden'));
+    closeModelSheetBtn.addEventListener('click', () => modelSheet.classList.add('hidden'));
+    modelSheetBackdrop.addEventListener('click', () => modelSheet.classList.add('hidden'));
+
+    document.querySelectorAll('.model-option-btn').forEach(option => {
+      option.addEventListener('click', () => {
+        const chosenName = option.getAttribute('data-model-name');
+        const chosenId = option.getAttribute('data-model-id') || 'core';
+        if (chosenName) activeModelName.textContent = chosenName;
+        activeModelPersona = chosenId;
+
+        document.querySelectorAll('.model-option-btn').forEach(btn => {
+          btn.classList.remove('border-dark-primary');
+          btn.classList.add('border-dark-outline-variant');
+          const check = btn.querySelector('.model-check');
+          if (check) check.classList.add('hidden');
+        });
+
+        option.classList.remove('border-dark-outline-variant');
+        option.classList.add('border-dark-primary');
+        const activeCheck = option.querySelector('.model-check');
+        if (activeCheck) activeCheck.classList.remove('hidden');
+
+        modelSheet.classList.add('hidden');
+        showToast(`تم التبديل إلى نموذج ${chosenName}`);
+      });
+    });
+
+    // Custom Training & API Modal
+    const trainingModal = document.getElementById('training-modal');
+    const openTrainingBtn = document.getElementById('open-training-btn');
+    const closeTrainingModalBtn = document.getElementById('close-training-modal-btn');
+    const trainingModalBackdrop = document.getElementById('training-modal-backdrop');
+    const trainingForm = document.getElementById('training-form');
+    const systemPromptInput = document.getElementById('system-prompt-input');
+    const apiKeyInput = document.getElementById('api-key-input');
+
+    openTrainingBtn.addEventListener('click', () => {
+      drawer.classList.add('hidden');
+      systemPromptInput.value = customSystemPrompt;
+      apiKeyInput.value = userCustomApiKey;
+      trainingModal.classList.remove('hidden');
+    });
+    closeTrainingModalBtn.addEventListener('click', () => trainingModal.classList.add('hidden'));
+    trainingModalBackdrop.addEventListener('click', () => trainingModal.classList.add('hidden'));
+
+    trainingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      customSystemPrompt = systemPromptInput.value.trim() || customSystemPrompt;
+      userCustomApiKey = apiKeyInput.value.trim();
+      try {
+        localStorage.setItem(STORAGE_KEYS.SYSTEM_PROMPT, customSystemPrompt);
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_API_KEY, userCustomApiKey);
+      } catch (_) {}
+      trainingModal.classList.add('hidden');
+      showToast('تم حفظ التدريب وإعدادات المحرك بنجاح');
+    });
+
+    // Boot Application
+    loadSavedState();
+    window.firebaseAuthReady.then(async () => {
+      try {
+        const user = await window.HazemFirebaseAuth.refresh();
+        if (user && user.emailVerified) {
+          currentUser = { name: user.displayName || user.email.split('@')[0], email: user.email, verified: true, isGuest: false, loginTime: Date.now() };
+          applyUserToUI();
+          authPortal.classList.add('hidden');
+        } else if (user && !user.emailVerified) {
+          await window.HazemFirebaseAuth.logout();
+        }
+      } catch (err) { console.warn('Firebase session restore:', err); }
+    });
+  </script>
+</body>
+</html>
