@@ -1,0 +1,8 @@
+{
+  "appId": "com.hazem.aicore",
+  "appName": "HAZEM AI CORE",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
